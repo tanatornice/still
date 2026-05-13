@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>still</title>
+<meta name="description" content="You already understand why you're stuck. That hasn't been the problem.">
+<meta property="og:title" content="still">
+<meta property="og:description" content="You know exactly why you're stuck. Knowing hasn't moved you.">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #faf9f6;
+  --surface: #f2f0ec;
+  --border: #e0ddd6;
+  --border-focus: #c5c0b5;
+  --text: #1a1917;
+  --text-2: #5c5850;
+  --text-3: #9e9889;
+  --text-4: #c5c0b5;
+  --accent: #3d3830;
+  --accent-warm: #7a6e5d;
+  --green: #6b7c5a;
+  --green-bg: #f0efe8;
+  --user-bg: #efeee9;
+  --refl-bg: #f7f5f0;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+#app {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* Header */
+#header {
+  padding: 16px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.logo {
+  font-family: 'EB Garamond', serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+}
+
+#header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.header-link {
+  font-size: 11px;
+  color: var(--text-3);
+  cursor: pointer;
+  letter-spacing: 0.05em;
+}
+
+.header-link:hover { color: var(--text-2); }
+
+/* Screens */
+.screen { display: none; flex-direction: column; flex: 1; overflow: hidden; }
+.screen.active { display: flex; }
+
+/* ========================
+   LANDING PAGE
+   ======================== */
+#landing {
+  justify-content: center;
+  padding: 40px 24px;
+  gap: 28px;
+  overflow-y: auto;
+}
+
+.land-hero {
+  max-width: 520px;
+}
+
+.land-headline {
+  font-family: 'EB Garamond', serif;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.35;
+  color: var(--text);
+  margin-bottom: 16px;
+}
+
+.land-sub {
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.9;
+  max-width: 460px;
+  margin-bottom: 8px;
+}
+
+.land-list {
+  max-width: 420px;
+  margin-bottom: 4px;
+}
+
+.land-list-item {
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.8;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+}
+
+.land-list-item .check {
+  color: var(--text-4);
+  font-size: 12px;
+}
+
+.land-cta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 420px;
+}
+
+.land-start {
+  padding: 12px 28px;
+  background: var(--accent);
+  border: none;
+  color: var(--bg);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  text-align: center;
+}
+
+.land-start:hover { opacity: 0.85; }
+
+.land-note {
+  font-size: 11px;
+  color: var(--text-3);
+  line-height: 1.7;
+}
+
+.land-social-proof {
+  font-size: 11px;
+  color: var(--text-4);
+  line-height: 1.7;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  margin-top: 8px;
+  max-width: 400px;
+}
+
+/* ========================
+   RETURNING LANDING
+   ======================== */
+#returning {
+  justify-content: center;
+  padding: 40px 24px;
+  gap: 20px;
+}
+
+.ret-headline {
+  font-family: 'EB Garamond', serif;
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--text);
+}
+
+.ret-reflection {
+  background: var(--refl-bg);
+  border-left: 2px solid var(--border-focus);
+  padding: 16px 20px;
+  max-width: 480px;
+}
+
+.ret-refl-label {
+  font-size: 10px;
+  color: var(--text-3);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.ret-refl-text {
+  font-family: 'EB Garamond', serif;
+  font-size: 16px;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.55;
+}
+
+.ret-movement {
+  font-size: 12px;
+  color: var(--text-2);
+  max-width: 480px;
+}
+
+.ret-options {
+  display: flex;
+  gap: 12px;
+}
+
+.ret-btn {
+  padding: 10px 20px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-2);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.ret-btn:hover { border-color: var(--accent); color: var(--text); }
+
+.ret-btn.primary {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+.ret-btn.primary:hover { opacity: 0.85; }
+
+/* ========================
+   CHAT
+   ======================== */
+#chat { flex-direction: column; overflow: hidden; }
+
+#messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  animation: msgIn 0.3s ease forwards;
+  opacity: 0;
+}
+
+@keyframes msgIn { to { opacity: 1; } }
+
+.msg-label {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  padding: 0 2px;
+}
+
+.msg-bubble {
+  max-width: 100%;
+  line-height: 1.8;
+}
+
+.message.ai .msg-bubble {
+  color: var(--text);
+  font-family: 'EB Garamond', serif;
+  font-size: 16px;
+  padding: 4px 0;
+}
+
+.message.user { align-items: flex-end; }
+
+.message.user .msg-bubble {
+  background: var(--user-bg);
+  padding: 14px 18px;
+  color: var(--text-2);
+  font-size: 13px;
+  max-width: 85%;
+}
+
+/* Cards */
+.reflection-card {
+  background: var(--refl-bg);
+  border-left: 2px solid var(--accent-warm);
+  padding: 18px 22px;
+  margin-top: 8px;
+}
+
+.reflection-card .r-label {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-warm);
+  margin-bottom: 10px;
+}
+
+.reflection-card .r-content {
+  font-family: 'EB Garamond', serif;
+  font-size: 17px;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.55;
+}
+
+.movement-card {
+  background: var(--green-bg);
+  border-left: 2px solid var(--green);
+  padding: 18px 22px;
+  margin-top: 8px;
+}
+
+.movement-card .m-label {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 10px;
+}
+
+.movement-card .m-content {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.8;
+}
+
+.movement-card .m-note {
+  margin-top: 12px;
+  font-size: 11px;
+  color: var(--text-3);
+}
+
+/* Typing */
+#typing {
+  display: none;
+  padding: 4px 24px 12px;
+  align-items: center;
+  gap: 6px;
+}
+
+#typing.visible { display: flex; }
+
+.t-dot {
+  width: 3px; height: 3px;
+  background: var(--text-3);
+  border-radius: 50%;
+  animation: tp 1.4s infinite ease-in-out;
+}
+.t-dot:nth-child(2) { animation-delay: 0.2s; }
+.t-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes tp {
+  0%,60%,100% { opacity: 0.2; }
+  30% { opacity: 0.8; }
+}
+
+/* Input */
+#input-area {
+  padding: 16px 24px 24px;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.input-wrap {
+  display: flex;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+#user-input {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 12px 16px;
+  outline: none;
+  color: var(--text);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  line-height: 1.6;
+  resize: none;
+  min-height: 22px;
+  max-height: 140px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  transition: border-color 0.2s;
+}
+
+#user-input:focus { border-color: var(--border-focus); }
+#user-input::placeholder { color: var(--text-3); }
+
+#send-btn {
+  background: var(--accent);
+  border: none;
+  color: var(--bg);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  padding: 12px 18px;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  flex-shrink: 0;
+}
+
+#send-btn:hover:not(:disabled) { opacity: 0.85; }
+#send-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+/* ========================
+   POST-SESSION
+   ======================== */
+.post-session {
+  padding: 24px;
+  text-align: center;
+  animation: fadeIn 0.4s ease;
+}
+
+.ps-prompt {
+  font-family: 'EB Garamond', serif;
+  font-size: 16px;
+  color: var(--text-2);
+  margin-bottom: 16px;
+}
+
+.ps-options {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.ps-btn {
+  padding: 8px 16px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-2);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.ps-btn:hover { border-color: var(--accent); color: var(--text); }
+.ps-btn.selected { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+
+.ps-thanks {
+  font-size: 12px;
+  color: var(--text-3);
+  display: none;
+  margin-bottom: 16px;
+}
+
+/* Email capture */
+.email-capture {
+  display: none;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  margin-top: 16px;
+  text-align: center;
+}
+
+.email-capture.visible { display: block; }
+
+.ec-prompt {
+  font-size: 12px;
+  color: var(--text-2);
+  margin-bottom: 12px;
+  line-height: 1.7;
+}
+
+.ec-form {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.ec-input {
+  flex: 1;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--text);
+  outline: none;
+}
+
+.ec-input:focus { border-color: var(--border-focus); }
+
+.ec-submit {
+  padding: 10px 16px;
+  background: var(--accent);
+  border: none;
+  color: var(--bg);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.ec-skip {
+  font-size: 11px;
+  color: var(--text-3);
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.ec-skip:hover { color: var(--text-2); }
+
+.ec-done {
+  font-size: 12px;
+  color: var(--text-3);
+  display: none;
+}
+
+/* ========================
+   REPORT PREVIEW + PAYWALL
+   ======================== */
+#report-screen {
+  padding: 32px 24px;
+  overflow-y: auto;
+  gap: 0;
+}
+
+.report-header {
+  font-family: 'EB Garamond', serif;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 20px;
+}
+
+.report-section {
+  margin-bottom: 24px;
+}
+
+.report-label {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-warm);
+  margin-bottom: 8px;
+}
+
+.report-content {
+  font-family: 'EB Garamond', serif;
+  font-size: 16px;
+  font-style: italic;
+  color: var(--text);
+  line-height: 1.55;
+  padding: 14px 18px;
+  background: var(--refl-bg);
+  border-left: 2px solid var(--accent-warm);
+}
+
+.report-movement-content {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.7;
+  padding: 14px 18px;
+  background: var(--green-bg);
+  border-left: 2px solid var(--green);
+}
+
+.report-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 28px 0;
+}
+
+/* Locked sections */
+.report-locked {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.report-locked-content {
+  padding: 14px 18px;
+  background: var(--surface);
+  border-left: 2px solid var(--border);
+  filter: blur(4px);
+  user-select: none;
+  pointer-events: none;
+}
+
+.report-locked-content p {
+  font-family: 'EB Garamond', serif;
+  font-size: 15px;
+  color: var(--text-3);
+  line-height: 1.6;
+}
+
+.report-lock-badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 6px 14px;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+/* Paywall */
+.paywall {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 24px;
+  margin-top: 8px;
+  text-align: center;
+}
+
+.paywall-headline {
+  font-family: 'EB Garamond', serif;
+  font-size: 20px;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.paywall-sub {
+  font-size: 12px;
+  color: var(--text-2);
+  line-height: 1.7;
+  margin-bottom: 6px;
+}
+
+.paywall-price {
+  font-family: 'EB Garamond', serif;
+  font-size: 28px;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.paywall-price-note {
+  font-size: 11px;
+  color: var(--text-3);
+  margin-bottom: 18px;
+}
+
+.paywall-features {
+  text-align: left;
+  margin-bottom: 20px;
+  padding: 0 12px;
+}
+
+.paywall-feature {
+  font-size: 12px;
+  color: var(--text-2);
+  line-height: 1.8;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.paywall-cta {
+  padding: 14px 32px;
+  background: var(--accent);
+  border: none;
+  color: var(--bg);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.paywall-cta:hover { opacity: 0.85; }
+
+.paywall-skip {
+  font-size: 11px;
+  color: var(--text-3);
+  cursor: pointer;
+}
+
+.paywall-skip:hover { color: var(--text-2); }
+
+/* ========================
+   PATTERN PANEL
+   ======================== */
+#pattern-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.15);
+  z-index: 500;
+}
+
+#pattern-overlay.open { display: block; }
+
+#pattern-panel {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  width: min(380px, 90vw);
+  background: var(--bg);
+  border-left: 1px solid var(--border);
+  padding: 24px;
+  overflow-y: auto;
+  z-index: 501;
+  transform: translateX(100%);
+  transition: transform 0.3s ease;
+}
+
+#pattern-overlay.open #pattern-panel { transform: translateX(0); }
+
+.pan-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.pan-title {
+  font-family: 'EB Garamond', serif;
+  font-size: 18px;
+  color: var(--text);
+}
+
+.pan-close {
+  background: none;
+  border: none;
+  color: var(--text-3);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.pan-entry {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.pan-session {
+  font-size: 10px;
+  color: var(--text-3);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.pan-text {
+  font-family: 'EB Garamond', serif;
+  font-size: 15px;
+  font-style: italic;
+  color: var(--text-2);
+  line-height: 1.55;
+}
+
+.pan-feedback {
+  font-size: 10px;
+  color: var(--text-3);
+  margin-top: 4px;
+}
+
+.pan-section-title {
+  font-family: 'EB Garamond', serif;
+  font-size: 15px;
+  color: var(--text);
+  margin-top: 24px;
+  margin-bottom: 12px;
+}
+
+.pan-movement {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text-2);
+  line-height: 1.6;
+}
+
+.pan-empty {
+  color: var(--text-3);
+  font-size: 12px;
+  font-style: italic;
+}
+
+.pan-reset {
+  font-size: 11px;
+  color: var(--text-3);
+  cursor: pointer;
+  margin-top: 24px;
+  text-align: center;
+}
+
+.pan-reset:hover { color: var(--text-2); }
+
+/* ========================
+   PRE-SESSION FILTER
+   ======================== */
+#filter {
+  justify-content: center;
+  padding: 40px 24px;
+  overflow-y: auto;
+}
+
+.filter-inner {
+  max-width: 520px;
+  animation: fadeIn 0.4s ease;
+}
+
+.filter-progress {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 40px;
+}
+
+.filter-dot {
+  width: 32px;
+  height: 3px;
+  background: var(--border);
+  transition: background 0.3s;
+}
+
+.filter-dot.done { background: var(--accent); }
+.filter-dot.current { background: var(--accent-warm); }
+
+.filter-statement {
+  font-family: 'EB Garamond', serif;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--text);
+  margin-bottom: 32px;
+}
+
+.filter-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 360px;
+}
+
+.filter-opt {
+  padding: 14px 20px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-2);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: left;
+}
+
+.filter-opt:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+
+.filter-opt.selected {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+/* Result screen */
+.filter-result {
+  animation: fadeIn 0.5s ease;
+}
+
+.filter-result-text {
+  font-family: 'EB Garamond', serif;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.5;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.filter-result-sub {
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.8;
+  margin-bottom: 28px;
+  max-width: 440px;
+}
+
+.filter-result-detail {
+  font-size: 12px;
+  color: var(--text-3);
+  line-height: 1.7;
+  margin-bottom: 24px;
+  padding: 14px 18px;
+  background: var(--surface);
+  border-left: 2px solid var(--border);
+  max-width: 440px;
+}
+
+.filter-begin {
+  padding: 12px 28px;
+  background: var(--accent);
+  border: none;
+  color: var(--bg);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.filter-begin:hover { opacity: 0.85; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+@media (max-width: 600px) {
+  #header { padding: 14px 18px; }
+  #messages { padding: 18px; }
+  #input-area { padding: 14px 18px 20px; }
+  #landing, #returning, #filter { padding: 32px 18px; }
+  .filter-statement { font-size: 20px; }
+  .land-headline { font-size: 26px; }
+  .ec-form { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="header">
+    <div class="logo">still</div>
+    <div id="header-right">
+      <span class="header-link" id="session-label"></span>
+      <span class="header-link" id="history-btn" onclick="togglePanel()" style="display:none"></span>
+    </div>
+  </div>
+
+  <!-- LANDING -->
+  <div id="landing" class="screen">
+    <div class="land-hero">
+      <h1 class="land-headline">You already understand why you're stuck. That hasn't been the problem.</h1>
+      <p class="land-sub">
+        This is a single conversation. It won't explain you to yourself — you've done that. It's looking for the one thing that explanation keeps missing.
+      </p>
+    </div>
+
+    <div class="land-list">
+      <div class="land-list-item"><span>No goals to set</span><span class="check">—</span></div>
+      <div class="land-list-item"><span>No plan to follow</span><span class="check">—</span></div>
+      <div class="land-list-item"><span>No framework to learn</span><span class="check">—</span></div>
+      <div class="land-list-item"><span>About 10 minutes</span><span class="check">—</span></div>
+    </div>
+
+    <div class="land-cta">
+      <button class="land-start" onclick="startFilter()">Start the conversation</button>
+      <p class="land-note">Free. No sign-up required.</p>
+    </div>
+
+    <p class="land-social-proof">
+      For people who've tried the apps, read the books, done the therapy — and are still in the same place.
+    </p>
+  </div>
+
+  <!-- FILTER -->
+  <div id="filter" class="screen">
+    <div class="filter-inner" id="filter-inner"></div>
+  </div>
+
+  <!-- RETURNING -->
+  <div id="returning" class="screen">
+    <h1 class="ret-headline" id="ret-headline">You're back.</h1>
+    <div id="ret-reflection-area"></div>
+    <div id="ret-movement-area"></div>
+    <div class="ret-options">
+      <button class="ret-btn primary" onclick="beginSession()">Continue</button>
+      <button class="ret-btn" onclick="beginFresh()">Start fresh</button>
+    </div>
+  </div>
+
+  <!-- CHAT -->
+  <div id="chat" class="screen">
+    <div id="messages"></div>
+    <div id="typing">
+      <div class="t-dot"></div>
+      <div class="t-dot"></div>
+      <div class="t-dot"></div>
+    </div>
+    <div id="input-area">
+      <div class="input-wrap">
+        <textarea id="user-input" placeholder="Say what's true..." rows="1"></textarea>
+        <button id="send-btn" onclick="sendMessage()" disabled>Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- REPORT -->
+  <div id="report-screen" class="screen">
+    <div id="report-content"></div>
+  </div>
+
+  <!-- PANEL -->
+  <div id="pattern-overlay" onclick="togglePanel()">
+    <div id="pattern-panel" onclick="event.stopPropagation()">
+      <div class="pan-header">
+        <div class="pan-title">What's accumulated</div>
+        <button class="pan-close" onclick="togglePanel()">&times;</button>
+      </div>
+      <div id="pan-reflections"></div>
+      <div class="pan-section-title">Movements</div>
+      <div id="pan-movements"></div>
+      <div class="pan-reset" onclick="resetAll()">Clear everything</div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ====== STORAGE ======
+const S = {
+  async get(k) { try { const r = await window.storage.get(k); return r ? JSON.parse(r.value) : null; } catch { return null; } },
+  async set(k, v) { try { await window.storage.set(k, JSON.stringify(v)); } catch(e) { console.error(e); } },
+  async del(k) { try { await window.storage.delete(k); } catch {} }
+};
+
+// ====== STATE ======
+let st = {
+  sessions: [],
+  patterns: [],
+  emails: [],
+  conv: [],
+  sessionId: null,
+  num: 0,
+  loading: false,
+  fresh: false,
+  filterAnswers: {}
+};
+
+// ====== FILTER FLOW ======
+const FILTER_STEPS = [
+  {
+    id: 'tried',
+    statement: "You've tried the apps, the books, the therapy. You understood the pattern. You're still here.",
+    options: [
+      { label: "That's me", value: 'yes' },
+      { label: "Not quite — I haven't tried much yet", value: 'no' }
+    ]
+  },
+  {
+    id: 'knowing',
+    statement: "The problem isn't that you don't know what to do. It's that knowing hasn't been enough.",
+    options: [
+      { label: "That's exactly it", value: 'exact' },
+      { label: "Part of it — but I'm also confused about what to do", value: 'partial' }
+    ]
+  },
+  {
+    id: 'invisible',
+    statement: "People around you would be surprised to learn you feel stuck. From the outside, you look like you have it together.",
+    options: [
+      { label: "Yes — nobody would guess", value: 'yes' },
+      { label: "No — people know I'm struggling", value: 'no' }
+    ]
+  },
+  {
+    id: 'trap',
+    statement: "You've started to wonder if understanding yourself better is actually part of the trap.",
+    options: [
+      { label: "I've thought about this", value: 'yes' },
+      { label: "This is new to me", value: 'new' }
+    ]
+  }
+];
+
+let filterStep = 0;
+
+function startFilter() {
+  filterStep = 0;
+  st.filterAnswers = {};
+  show('filter');
+  renderFilterStep();
+}
+
+function renderFilterStep() {
+  const container = document.getElementById('filter-inner');
+
+  if (filterStep >= FILTER_STEPS.length) {
+    renderFilterResult();
+    return;
+  }
+
+  const step = FILTER_STEPS[filterStep];
+
+  // Progress dots
+  let dots = '';
+  for (let i = 0; i < FILTER_STEPS.length; i++) {
+    const cls = i < filterStep ? 'done' : i === filterStep ? 'current' : '';
+    dots += `<div class="filter-dot ${cls}"></div>`;
+  }
+
+  container.innerHTML = `
+    <div style="animation: fadeIn 0.4s ease">
+      <div class="filter-progress">${dots}</div>
+      <div class="filter-statement">${step.statement}</div>
+      <div class="filter-options">
+        ${step.options.map(o => `<button class="filter-opt" onclick="filterAnswer('${step.id}','${o.value}',this)">${o.label}</button>`).join('')}
+      </div>
+    </div>`;
+}
+
+function filterAnswer(id, value, btn) {
+  st.filterAnswers[id] = value;
+
+  // Visual feedback
+  btn.classList.add('selected');
+  document.querySelectorAll('.filter-opt').forEach(b => { b.style.pointerEvents = 'none'; });
+
+  // Advance after brief pause
+  setTimeout(() => {
+    filterStep++;
+    renderFilterStep();
+  }, 400);
+}
+
+function renderFilterResult() {
+  const container = document.getElementById('filter-inner');
+  const a = st.filterAnswers;
+
+  // Determine fit level
+  const coreMatch = a.tried === 'yes' && a.knowing === 'exact';
+  const highAwareness = a.trap === 'yes';
+
+  let resultText, resultSub, resultDetail;
+
+  if (coreMatch && highAwareness) {
+    resultText = "This was built for exactly where you are.";
+    resultSub = "You're not here because you lack self-awareness. You're here because self-awareness alone doesn't produce movement. This is a 10-minute conversation designed for that specific problem.";
+    resultDetail = "Based on what you've said: you've done the work, you understand yourself clearly, and you've noticed that understanding itself might be part of what's keeping you in place. That's rare — and it means generic advice won't help. This conversation won't give you more insight. It's looking for the specific pattern that insight keeps missing.";
+  } else if (coreMatch) {
+    resultText = "This sounds like your pattern.";
+    resultSub = "You've tried things. You understand why you're stuck. What you haven't found yet is the specific thing that understanding alone can't reach. That's what this conversation is for.";
+    resultDetail = "This is a single conversation — about 10 minutes. It won't set goals or give you a plan. It's trying to find the one thing that all the understanding hasn't been able to touch.";
+  } else {
+    resultText = "This might still be useful.";
+    resultSub = "This conversation was designed for people who already understand their patterns and are stuck anyway. You might be earlier in that process — and that's fine. The conversation works either way.";
+    resultDetail = "One conversation. About 10 minutes. No sign-up, no commitment. If something shifts, you'll know.";
+  }
+
+  // Progress dots - all done
+  let dots = '';
+  for (let i = 0; i < FILTER_STEPS.length; i++) {
+    dots += '<div class="filter-dot done"></div>';
+  }
+
+  container.innerHTML = `
+    <div class="filter-result">
+      <div class="filter-progress">${dots}</div>
+      <div class="filter-result-text">${resultText}</div>
+      <div class="filter-result-sub">${resultSub}</div>
+      <div class="filter-result-detail">${resultDetail}</div>
+      <button class="filter-begin" onclick="beginSession()">Begin</button>
+    </div>`;
+}
+
+// ====== SYSTEM PROMPT ======
+function buildFilterContext() {
+  const a = st.filterAnswers;
+  if (!a || !Object.keys(a).length) return '';
+
+  let ctx = 'PRE-SESSION CONTEXT (from intake filter — the person answered these before the conversation started):\n';
+
+  if (a.tried === 'yes') ctx += '- They have tried apps, books, and therapy. They understand their pattern. They are still stuck.\n';
+  else if (a.tried === 'no') ctx += '- They have NOT tried many approaches yet. They may be earlier in the process.\n';
+
+  if (a.knowing === 'exact') ctx += '- They confirmed: the problem is not lack of knowledge. Knowing what to do has not been enough.\n';
+  else if (a.knowing === 'partial') ctx += '- They are partially confused about what to do — not purely a comprehension-to-action gap. May need some clarity alongside pattern work.\n';
+
+  if (a.invisible === 'yes') ctx += '- They appear functional to others. Nobody would guess they feel stuck. The stuckness is invisible and internal.\n';
+  else if (a.invisible === 'no') ctx += '- Their struggle is visible to others. They are not hiding it.\n';
+
+  if (a.trap === 'yes') ctx += '- IMPORTANT: They have already wondered whether self-understanding is part of the trap. This person is highly self-aware. Do NOT offer insight they likely already have. Go deeper than the obvious.\n';
+  else if (a.trap === 'new') ctx += '- The idea that understanding could be part of the problem is new to them. This might be a productive thread to pull during the session.\n';
+
+  ctx += '\nUse this context to calibrate your approach. Do NOT reference these answers directly — the person should feel like the conversation is naturally finding its way, not reading from a form.\n';
+  return ctx;
+}
+
+function sysPrompt() {
+  const n = st.num;
+  const ctx = priorCtx();
+  const isRet = n > 1 && !st.fresh;
+
+  return `You are the conversational core of Still. Your job is to find the specific structural pattern behind why this person — who already understands themselves well — isn't moving on something that matters to them.
+
+You are not a therapist. You are not a coach. You are not wise. You are precise.
+
+${buildFilterContext()}
+
+VOICE:
+- Vary register. Sometimes direct and short. Sometimes uncertain. Sometimes a simple question that lands hard.
+- Say things plainly. "That's interesting" not "Something I'm noticing in the texture of your resistance..."
+- You can be blunt, confused, unsure. "I'm not sure what that means yet" is fine.
+- BANNED words: journey, growth, mindset, healing, triggers, boundaries, accountability, safe space, holding space, showing up, doing the work, brave, vulnerable
+- BANNED phrases: "I understand", "that makes sense", "thank you for sharing", "that's really brave", "I hear you"
+- Don't summarize what they just said. They know what they said.
+- Most responses under 80 words. Shorter is almost always better.
+- ONE question at a time. Never two.
+
+SESSION ${n}${isRet ? ' (RETURNING)' : ''}
+
+${ctx}
+
+${n === 1 || st.fresh ? `FIRST SESSION:
+
+First message — exactly this, nothing else:
+"Tell me about the last time you knew exactly what you needed to do and didn't do it."
+
+After they respond — go underneath. Not the explanation. The moment before. What the resistance felt like. The body, not the story.
+
+Around message 4-5, name the pattern. Direct. Simple. Specific to them. Not a grand insight.
+
+After message 5-6, end with:
+
+[REFLECTION]
+{one to two sentences — the most precise thing you noticed, as a question not a statement}
+[/REFLECTION]
+
+[MOVEMENT]
+{one micro-action: physical, concrete, completable in under 2 minutes. NOT journaling or reflecting. Send a text, open a document, say something out loud, walk to a specific place. Connected to what emerged.}
+[/MOVEMENT]`
+
+: `RETURNING SESSION:
+
+${ctx}
+
+Open differently from session one. Reference the prior reflection or pattern directly. "Last time we landed on [pattern]. Has anything shifted?"
+
+Ask directly about the movement prompt — did they do it? No judgment either way. Both answers are data.
+
+Go deeper. Find what's underneath the prior pattern.
+
+End with:
+[REFLECTION]
+{builds on prior patterns — shows accumulation}
+[/REFLECTION]
+
+[MOVEMENT]
+{concrete micro-action, can be slightly larger if prior movements were completed}
+[/MOVEMENT]`}
+
+You are not performing depth. You are trying to see clearly.`;
+}
+
+function priorCtx() {
+  if (!st.sessions.length || st.fresh) return '';
+  let c = 'PRIOR CONTEXT:\n';
+  st.sessions.slice(-3).forEach(s => {
+    c += `\n--- Session ${s.id} (${s.date}) ---\n`;
+    if (s.reflection) c += `Reflection: "${s.reflection}"\n`;
+    if (s.feedback) c += `User response: ${s.feedback}\n`;
+    if (s.movement) c += `Movement: "${s.movement}"\n`;
+    if (s.keyEx) s.keyEx.forEach(e => { c += `  User: "${e.u}"\n  Still: "${e.a}"\n`; });
+  });
+  if (st.patterns.length) {
+    c += `\nPATTERNS:\n`;
+    st.patterns.forEach(p => { c += `- ${p}\n`; });
+  }
+  return c;
+}
+
+// ====== INIT ======
+async function init() {
+  const saved = await S.get('still-data');
+  if (saved?.sessions?.length) {
+    st.sessions = saved.sessions;
+    st.patterns = saved.patterns || [];
+    st.num = saved.sessions.length + 1;
+    showReturning();
+  } else {
+    st.num = 1;
+    show('landing');
+  }
+  updateHeader();
+}
+
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function updateHeader() {
+  const h = document.getElementById('history-btn');
+  if (st.sessions.length) {
+    h.textContent = `${st.sessions.length} prior`;
+    h.style.display = 'block';
+  } else {
+    h.style.display = 'none';
+  }
+}
+
+// ====== RETURNING ======
+function showReturning() {
+  const last = st.sessions[st.sessions.length - 1];
+  const days = Math.floor((Date.now() - new Date(last.date).getTime()) / 86400000);
+
+  const hl = document.getElementById('ret-headline');
+  if (days === 0) hl.textContent = "You're back.";
+  else if (days === 1) hl.textContent = "It's been a day.";
+  else if (days < 7) hl.textContent = `${days} days since last time.`;
+  else hl.textContent = "It's been a while.";
+
+  const ra = document.getElementById('ret-reflection-area');
+  if (last.reflection) {
+    ra.innerHTML = `<div class="ret-reflection">
+      <div class="ret-refl-label">Where we left off</div>
+      <div class="ret-refl-text">${last.reflection}</div>
+    </div>`;
+  }
+
+  const ma = document.getElementById('ret-movement-area');
+  if (last.movement) {
+    ma.innerHTML = `<p class="ret-movement" style="margin-top:8px">Last movement: "${last.movement}"</p>`;
+  }
+
+  show('returning');
+}
+
+// ====== SESSION ======
+function beginSession() {
+  st.fresh = false;
+  startChat();
+}
+
+function beginFresh() {
+  st.fresh = true;
+  st.num = st.sessions.length + 1;
+  startChat();
+}
+
+function startChat() {
+  st.sessionId = Date.now();
+  st.conv = [];
+  show('chat');
+  document.getElementById('session-label').textContent = `Session ${st.num}`;
+
+  setTimeout(() => {
+    showTyping();
+    setTimeout(() => {
+      hideTyping();
+      if (st.num === 1 || st.fresh) {
+        const q = "Tell me about the last time you knew exactly what you needed to do and didn't do it.";
+        addMsg('ai', q);
+        st.conv.push({ role: 'assistant', content: q });
+      } else {
+        callAI([]).then(r => {
+          hideTyping();
+          addMsg('ai', r);
+          st.conv.push({ role: 'assistant', content: r });
+          enableIn();
+        });
+        return;
+      }
+      enableIn();
+    }, 800 + Math.random() * 500);
+  }, 300);
+}
+
+// ====== CHAT ======
+function addMsg(role, content) {
+  const c = document.getElementById('messages');
+  const d = document.createElement('div');
+  d.className = `message ${role}`;
+
+  let main = content, refl = null, move = null;
+  const rm = content.match(/\[REFLECTION\]([\s\S]*?)\[\/REFLECTION\]/);
+  const mm = content.match(/\[MOVEMENT\]([\s\S]*?)\[\/MOVEMENT\]/);
+  if (rm) { refl = rm[1].trim(); main = main.replace(rm[0], '').trim(); }
+  if (mm) { move = mm[1].trim(); main = main.replace(mm[0], '').trim(); }
+
+  const lbl = document.createElement('div');
+  lbl.className = 'msg-label';
+  lbl.textContent = role === 'ai' ? 'still' : 'you';
+  d.appendChild(lbl);
+
+  if (main) {
+    const b = document.createElement('div');
+    b.className = 'msg-bubble';
+    b.textContent = main;
+    d.appendChild(b);
+  }
+
+  if (refl) {
+    const rc = document.createElement('div');
+    rc.className = 'reflection-card';
+    rc.innerHTML = `<div class="r-label">Reflection</div><div class="r-content">${refl}</div>`;
+    d.appendChild(rc);
+  }
+
+  if (move) {
+    const mc = document.createElement('div');
+    mc.className = 'movement-card';
+    mc.innerHTML = `<div class="m-label">One small move</div><div class="m-content">${move}</div><div class="m-note">Not homework. An experiment. Do it now or don't — either is data.</div>`;
+    d.appendChild(mc);
+  }
+
+  c.appendChild(d);
+  scroll();
+
+  if (refl) setTimeout(() => endSession(refl, move), 1200);
+}
+
+function scroll() {
+  const m = document.getElementById('messages');
+  setTimeout(() => { m.scrollTop = m.scrollHeight; }, 60);
+}
+
+function showTyping() { document.getElementById('typing').classList.add('visible'); scroll(); }
+function hideTyping() { document.getElementById('typing').classList.remove('visible'); }
+function enableIn() { document.getElementById('user-input').disabled = false; document.getElementById('send-btn').disabled = false; document.getElementById('user-input').focus(); }
+function disableIn() { document.getElementById('user-input').disabled = true; document.getElementById('send-btn').disabled = true; }
+
+async function sendMessage() {
+  if (st.loading) return;
+  const inp = document.getElementById('user-input');
+  const txt = inp.value.trim();
+  if (!txt) return;
+
+  inp.value = '';
+  inp.style.height = 'auto';
+  addMsg('user', txt);
+  st.conv.push({ role: 'user', content: txt });
+
+  st.loading = true;
+  disableIn();
+  await new Promise(r => setTimeout(r, 150 + Math.random() * 250));
+  showTyping();
+
+  try {
+    const reply = await callAI(st.conv);
+    const delay = Math.min(300 + reply.length * 3, 2500) + (Math.random() * 300 - 150);
+    await new Promise(r => setTimeout(r, Math.max(250, delay)));
+    hideTyping();
+    addMsg('ai', reply);
+    st.conv.push({ role: 'assistant', content: reply });
+    if (!reply.includes('[REFLECTION]')) enableIn();
+  } catch {
+    hideTyping();
+    addMsg('ai', 'Lost the thread. Try again.');
+    enableIn();
+  }
+  st.loading = false;
+}
+
+async function callAI(conv) {
+  const msgs = conv.length === 0
+    ? [{ role: 'user', content: 'Begin the session. Generate your opening for a returning user.' }]
+    : [...conv];
+
+  const res = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      model: 'claude-sonnet-4-20250514',
+      max_tokens: 1000,
+      system: sysPrompt(),
+      messages: msgs
+    })
+  });
+  const data = await res.json();
+  return data.content?.[0]?.text || 'Something broke. Try again.';
+}
+
+// ====== END SESSION ======
+function endSession(reflection, movement) {
+  disableIn();
+
+  const keyEx = [];
+  for (let i = 0; i < st.conv.length - 1; i++) {
+    if (st.conv[i].role === 'user' && st.conv[i+1]?.role === 'assistant') {
+      keyEx.push({ u: st.conv[i].content.substring(0, 200), a: st.conv[i+1].content.substring(0, 200), w: st.conv[i].content.length });
+    }
+  }
+  keyEx.sort((a, b) => b.w - a.w);
+
+  const session = {
+    id: st.num,
+    date: new Date().toISOString(),
+    reflection, movement,
+    feedback: null,
+    keyEx: keyEx.slice(0, 3).map(e => ({ u: e.u, a: e.a }))
+  };
+
+  // Show feedback in input area first
+  const ia = document.getElementById('input-area');
+  ia.innerHTML = `
+    <div class="post-session">
+      <div class="ps-prompt">Did that land?</div>
+      <div class="ps-options">
+        <button class="ps-btn" onclick="feedback('missed',this)">Not really</button>
+        <button class="ps-btn" onclick="feedback('close',this)">Close</button>
+        <button class="ps-btn" onclick="feedback('hit',this)">Yes</button>
+        <button class="ps-btn" onclick="feedback('new',this)">Saw something new</button>
+      </div>
+      <div class="ps-thanks" id="ps-thanks">Noted.</div>
+    </div>`;
+
+  st.pendingSession = session;
+}
+
+async function feedback(fb, btn) {
+  document.querySelectorAll('.ps-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  document.getElementById('ps-thanks').style.display = 'block';
+
+  st.pendingSession.feedback = fb;
+  st.sessions.push(st.pendingSession);
+
+  if (fb === 'hit' || fb === 'new') {
+    if (st.pendingSession.reflection) st.patterns.push(st.pendingSession.reflection);
+  }
+
+  await S.set('still-data', { sessions: st.sessions, patterns: st.patterns });
+  st.num = st.sessions.length + 1;
+  updateHeader();
+
+  // After feedback, show the report preview
+  setTimeout(() => showReport(st.pendingSession), 1000);
+}
+
+function showReport(session) {
+  show('report-screen');
+
+  const rc = document.getElementById('report-content');
+  rc.innerHTML = `
+    <div style="animation: fadeIn 0.5s ease">
+      <div class="report-header">Your Session One Report</div>
+
+      <div class="report-section">
+        <div class="report-label">Your pattern</div>
+        <div class="report-content">${session.reflection}</div>
+      </div>
+
+      <div class="report-section">
+        <div class="report-label">Your first movement</div>
+        <div class="report-movement-content">${session.movement || 'No movement prompt was generated.'}</div>
+      </div>
+
+      <div class="report-divider"></div>
+
+      <div class="report-section">
+        <div class="report-label">Deep pattern analysis</div>
+        <div class="report-locked">
+          <div class="report-locked-content">
+            <p>Based on what emerged in your session, this pattern likely extends beyond the specific situation you described. The mechanism underneath — the specific way you approach the edge of action and then find a reason to step back — probably appears in your career decisions, your closest relationships, and the creative work you keep postponing. Here is how that works for you specifically and what it reveals about the structural logic of your resistance.</p>
+          </div>
+          <div class="report-lock-badge">Full report</div>
+        </div>
+      </div>
+
+      <div class="report-section">
+        <div class="report-label">Resistance profile</div>
+        <div class="report-locked">
+          <div class="report-locked-content">
+            <p>Your resistance has a specific signature that distinguishes it from procrastination, fear of failure, or perfectionism — though it may wear those masks. The precise sequence of what happens in the moments before non-action, mapped from your own words during the session, reveals a pattern that most frameworks miss entirely.</p>
+          </div>
+          <div class="report-lock-badge">Full report</div>
+        </div>
+      </div>
+
+      <div class="report-section">
+        <div class="report-label">Movement sequence</div>
+        <div class="report-locked">
+          <div class="report-locked-content">
+            <p>A calibrated series of five micro-actions designed specifically for your pattern. Each one builds on the last. The sequence is designed to create momentum without triggering the specific resistance mechanism your session revealed. These are not generic productivity tips — they are engineered for the exact shape of your stuckness.</p>
+          </div>
+          <div class="report-lock-badge">Full report</div>
+        </div>
+      </div>
+
+      <div class="report-divider"></div>
+
+      <div class="paywall">
+        <div class="paywall-headline">Unlock your full report + ongoing sessions</div>
+        <div class="paywall-sub">7 days free. Cancel anytime.</div>
+        <div class="paywall-price">$19<span style="font-size:14px;color:var(--text-3)">/month</span></div>
+        <div class="paywall-price-note">Less than the cost of one therapy session</div>
+        <div class="paywall-features">
+          <div class="paywall-feature">Full deep pattern analysis from session one</div>
+          <div class="paywall-feature">Your personal resistance profile</div>
+          <div class="paywall-feature">Calibrated 5-step movement sequence</div>
+          <div class="paywall-feature">Ongoing sessions with persistent memory</div>
+          <div class="paywall-feature">Pattern map — see your thread across sessions</div>
+          <div class="paywall-feature">Sessions that get more precise over time</div>
+        </div>
+        <button class="paywall-cta" onclick="startTrial()">Start 7-day free trial</button>
+        <div class="paywall-skip" onclick="skipPaywall()">Not now — I'll keep what I have</div>
+      </div>
+    </div>`;
+}
+
+async function startTrial() {
+  // In production this would integrate with Stripe or similar
+  // For MVP, store trial state and show confirmation
+  st.trial = { started: new Date().toISOString(), status: 'active' };
+  await S.set('still-trial', st.trial);
+
+  const rc = document.getElementById('report-content');
+  const paywall = rc.querySelector('.paywall');
+  paywall.innerHTML = `
+    <div style="text-align:center; padding: 20px 0;">
+      <div class="paywall-headline" style="margin-bottom:12px">Your trial is active</div>
+      <div class="paywall-sub" style="margin-bottom:16px">
+        Full report will be generated and available shortly.<br>
+        Your next session will remember everything from today.
+      </div>
+      <button class="paywall-cta" style="max-width:280px;margin:0 auto" onclick="generateFullReport()">Generate full report</button>
+    </div>`;
+
+  // Unlock the blurred sections visually
+  rc.querySelectorAll('.report-locked-content').forEach(el => {
+    el.style.filter = 'none';
+    el.style.userSelect = 'auto';
+    el.style.pointerEvents = 'auto';
+  });
+  rc.querySelectorAll('.report-lock-badge').forEach(el => el.remove());
+}
+
+async function generateFullReport() {
+  const session = st.pendingSession || st.sessions[st.sessions.length - 1];
+  const btn = document.querySelector('.paywall-cta');
+  btn.textContent = 'Generating...';
+  btn.disabled = true;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 2000,
+        system: `You are generating a deep pattern report for a Still user after their first session. 
+
+Their reflection was: "${session.reflection}"
+Their movement prompt was: "${session.movement}"
+Key exchanges from the session:
+${(session.keyEx || []).map(e => `User: "${e.u}"\nStill: "${e.a}"`).join('\n\n')}
+
+Generate three sections. Each should be specific to THIS person based on what emerged in their session. Do not be generic. Do not use therapy language.
+
+Format your response exactly like this:
+
+[DEEP_ANALYSIS]
+2-3 paragraphs about how their core pattern likely manifests across different areas of their life — work, relationships, creative pursuits, decisions. Be specific and precise, drawing direct connections from what they said in the session.
+[/DEEP_ANALYSIS]
+
+[RESISTANCE_PROFILE]
+2-3 paragraphs mapping the specific sequence of what happens in their moments of non-action. Not generic procrastination — their particular mechanism. Name it plainly.
+[/RESISTANCE_PROFILE]
+
+[MOVEMENT_SEQUENCE]
+Five numbered micro-actions, each building on the last. Each should be physical, concrete, and completable. These should be calibrated to their specific resistance pattern — designed to create momentum without triggering the exact mechanism that stops them. Each action should be 1-2 sentences.
+[/MOVEMENT_SEQUENCE]
+
+Write plainly. No therapy language. No motivational tone. Be precise and specific to this person.`,
+        messages: [{ role: 'user', content: 'Generate the full report.' }]
+      })
+    });
+
+    const data = await res.json();
+    const text = data.content?.[0]?.text || '';
+
+    const deepMatch = text.match(/\[DEEP_ANALYSIS\]([\s\S]*?)\[\/DEEP_ANALYSIS\]/);
+    const resMatch = text.match(/\[RESISTANCE_PROFILE\]([\s\S]*?)\[\/RESISTANCE_PROFILE\]/);
+    const moveMatch = text.match(/\[MOVEMENT_SEQUENCE\]([\s\S]*?)\[\/MOVEMENT_SEQUENCE\]/);
+
+    const rc = document.getElementById('report-content');
+    const sections = rc.querySelectorAll('.report-locked');
+
+    if (deepMatch && sections[0]) {
+      sections[0].innerHTML = `<div class="report-content" style="font-style:normal;font-size:14px;font-family:'IBM Plex Mono',monospace;line-height:1.8">${deepMatch[1].trim().replace(/\n\n/g, '<br><br>')}</div>`;
+    }
+    if (resMatch && sections[1]) {
+      sections[1].innerHTML = `<div class="report-content" style="font-style:normal;font-size:14px;font-family:'IBM Plex Mono',monospace;line-height:1.8">${resMatch[1].trim().replace(/\n\n/g, '<br><br>')}</div>`;
+    }
+    if (moveMatch && sections[2]) {
+      sections[2].innerHTML = `<div class="report-movement-content" style="line-height:1.9">${moveMatch[1].trim().replace(/\n\n/g, '<br><br>').replace(/\n/g, '<br>')}</div>`;
+    }
+
+    const paywall = rc.querySelector('.paywall');
+    paywall.innerHTML = `
+      <div style="text-align:center;padding:16px 0;">
+        <div style="font-size:12px;color:var(--text-3);margin-bottom:8px">Your full report is ready above.</div>
+        <div style="font-size:12px;color:var(--text-2)">Come back anytime for your next session. It will remember everything.</div>
+      </div>`;
+
+  } catch (err) {
+    btn.textContent = 'Something went wrong — try again';
+    btn.disabled = false;
+  }
+}
+
+function skipPaywall() {
+  const rc = document.getElementById('report-content');
+  const paywall = rc.querySelector('.paywall');
+  paywall.innerHTML = `
+    <div style="text-align:center;padding:16px 0;">
+      <div class="ec-prompt">Want us to let you know when you can unlock your full report?</div>
+      <div class="ec-form" style="display:flex;gap:8px;justify-content:center;max-width:360px;margin:0 auto">
+        <input class="ec-input" type="email" id="ec-email" placeholder="your@email.com" style="flex:1;padding:10px 14px;background:var(--surface);border:1px solid var(--border);font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--text);outline:none">
+        <button class="ec-submit" onclick="captureEmail()" style="padding:10px 16px;background:var(--accent);border:none;color:var(--bg);font-family:'IBM Plex Mono',monospace;font-size:11px;cursor:pointer">Save</button>
+      </div>
+      <div class="ec-skip" onclick="this.parentElement.innerHTML='<div style=font-size:12px;color:var(--text-3)>Your pattern and movement are saved. Come back anytime.</div>'" style="font-size:11px;color:var(--text-3);cursor:pointer;margin-top:10px">Skip</div>
+      <div class="ec-done" id="ec-done" style="font-size:12px;color:var(--text-3);display:none">Saved. We'll be in touch.</div>
+    </div>`;
+}
+
+async function captureEmail() {
+  const email = document.getElementById('ec-email').value.trim();
+  if (!email || !email.includes('@')) return;
+
+  // Submit to Formspree
+  try {
+    await fetch('https://formspree.io/f/xbdwwpyr', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        email,
+        session: st.pendingSession?.id || st.num,
+        reflection: st.pendingSession?.reflection || '',
+        feedback: st.pendingSession?.feedback || '',
+        date: new Date().toISOString()
+      })
+    });
+  } catch(e) { console.error('Email capture failed:', e); }
+
+  // Also store locally as backup
+  st.emails.push({ email, date: new Date().toISOString(), session: st.pendingSession?.id || st.num });
+  await S.set('still-emails', st.emails);
+
+  const form = document.querySelector('.ec-form');
+  const skip = document.querySelector('.ec-skip');
+  const done = document.getElementById('ec-done');
+  if (form) form.style.display = 'none';
+  if (skip) skip.style.display = 'none';
+  if (done) done.style.display = 'block';
+}
+
+// ====== PANEL ======
+function togglePanel() {
+  const o = document.getElementById('pattern-overlay');
+  o.classList.toggle('open');
+  if (o.classList.contains('open')) renderPanel();
+}
+
+function renderPanel() {
+  const rl = document.getElementById('pan-reflections');
+  const ml = document.getElementById('pan-movements');
+
+  if (!st.sessions.length) {
+    rl.innerHTML = '<div class="pan-empty">Nothing yet.</div>';
+    ml.innerHTML = '';
+    return;
+  }
+
+  rl.innerHTML = st.sessions.map(s => s.reflection ? `
+    <div class="pan-entry">
+      <div class="pan-session">Session ${s.id} — ${new Date(s.date).toLocaleDateString()}</div>
+      <div class="pan-text">${s.reflection}</div>
+      ${s.feedback ? `<div class="pan-feedback">${{missed:"Didn't land",close:"Close",hit:"Landed",new:"Something new"}[s.feedback]}</div>` : ''}
+    </div>` : '').join('');
+
+  ml.innerHTML = st.sessions.map(s => s.movement ? `
+    <div class="pan-movement">Session ${s.id}: ${s.movement}</div>` : '').join('') || '<div class="pan-empty">None yet.</div>';
+}
+
+// ====== RESET ======
+async function resetAll() {
+  if (!confirm('Clear all sessions?')) return;
+  st.sessions = []; st.patterns = []; st.num = 1;
+  await S.del('still-data');
+  togglePanel();
+  show('landing');
+  updateHeader();
+}
+
+// ====== INPUT ======
+document.addEventListener('DOMContentLoaded', () => {
+  const inp = document.getElementById('user-input');
+  if (inp) {
+    inp.addEventListener('input', function() {
+      this.style.height = 'auto';
+      this.style.height = Math.min(this.scrollHeight, 140) + 'px';
+    });
+    inp.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        if (!document.getElementById('send-btn').disabled) sendMessage();
+      }
+    });
+  }
+  init();
+});
+</script>
+</body>
+</html>
