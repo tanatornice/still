@@ -1606,31 +1606,26 @@ function showReport(session) {
     </div>`;
 }
 
-async function startTrial() {
-  // In production this would integrate with Stripe or similar
-  // For MVP, store trial state and show confirmation
-  st.trial = { started: new Date().toISOString(), status: 'active' };
-  await S.set('still-trial', st.trial);
+function startTrial() {
+  // Open Stripe Payment Link in new tab
+  window.open('https://buy.stripe.com/eVq7sLeK87Ze6x3agRbEA00', '_blank');
 
+  // Update the page to confirm receipt
   const rc = document.getElementById('report-content');
   const paywall = rc.querySelector('.paywall');
-  paywall.innerHTML = `
-    <div style="text-align:center; padding: 20px 0;">
-      <div class="paywall-headline" style="margin-bottom:12px">Your trial is active</div>
-      <div class="paywall-sub" style="margin-bottom:16px">
-        Full report will be generated and available shortly.<br>
-        Your next session will remember everything from today.
-      </div>
-      <button class="paywall-cta" style="max-width:280px;margin:0 auto" onclick="generateFullReport()">Generate full report</button>
-    </div>`;
-
-  // Unlock the blurred sections visually
-  rc.querySelectorAll('.report-locked-content').forEach(el => {
-    el.style.filter = 'none';
-    el.style.userSelect = 'auto';
-    el.style.pointerEvents = 'auto';
-  });
-  rc.querySelectorAll('.report-lock-badge').forEach(el => el.remove());
+  if (paywall) {
+    paywall.innerHTML = `
+      <div style="text-align:center; padding: 20px 0;">
+        <div class="paywall-headline" style="margin-bottom:12px">Something has been received.</div>
+        <div class="paywall-sub" style="line-height:1.9">
+          Complete your trial in the new tab.<br>
+          Your full report will arrive by email shortly after.
+        </div>
+        <div style="font-size:11px;color:var(--text-3);margin-top:20px">
+          If nothing opened, <a href="https://buy.stripe.com/eVq7sLeK87Ze6x3agRbEA00" target="_blank" style="color:var(--accent-warm);text-decoration:underline">try again</a>.
+        </div>
+      </div>`;
+  }
 }
 
 async function generateFullReport() {
